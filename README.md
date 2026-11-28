@@ -8,7 +8,8 @@ LSPosed 模块：让平板（HyperOS）的灵动岛缩小态 / 展开态走手�
 - 兜底写入 `MiuiConfigs.IS_PAD = false`
 - Hook 插件 `CommonUtils.getIS_TABLET` 与 `isDynamicIslandPadNoPropOnce`，强制返回 `false`
 - Hook `ClassLoader.loadClass` 与 `Application.attach`，在类加载后强制刷新，覆盖 `static final` 缓存
-- 模块 App 提供开关、状态查看与 root 强停 SystemUI（使 Hook 立即重载）
+- 支持「手机逻辑 / 折叠屏逻辑」切换：折叠屏模式伪造 `persist.sys.muiltdisplay_type=2`、`persist.sys.multi_display_type=0x13`，并强制 `IS_FOLD` / `IS_FOLDABLE = true`
+- 模块 App 提供开关、设备逻辑切换、状态查看与 root 强停 SystemUI（使 Hook 立即重载）
 
 ## 要求
 
